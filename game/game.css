@@ -72,6 +72,7 @@
         height: 100dvh;
         place-items: center;
         place-content: center;
+        gap: 20px;
         color: white;
         font-family: Impact, "Arial Black", "Helvetica Neue", sans-serif;
 
