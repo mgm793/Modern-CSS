@@ -1,0 +1,13 @@
+.go-to-game{
+    display: grid;
+    place-items: center;
+    color: white;
+    text-transform: uppercase;
+    font-family: Impact, "Arial Black", "Helvetica Neue", sans-serif;
+    font-size: 25em;
+    text-align: center;
+    a{
+        all: unset;
+        cursor: pointer;
+    }
+}

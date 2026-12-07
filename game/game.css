@@ -8,6 +8,31 @@
     inherits: true;
     initial-value: 1;
 }
+@property --lag-px {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 1;
+}
+@property --lag-py {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 1;
+}
+@property --moving {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+@property --face {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 360deg;
+}
+@property --hold {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 360deg;
+}
 
 @keyframes move-x {
     from { --px: 1; }
@@ -121,6 +146,16 @@
 
     .game-board {
         position: relative;
+        --lag-px: var(--px);
+        --lag-py: var(--py);
+        --dx: calc(var(--px) - var(--lag-px));
+        --dy: calc(var(--py) - var(--lag-py));
+        --moving: calc(abs(sign(var(--dx))) + abs(sign(var(--dy))));
+        --face: if(style(--moving: 1): calc(atan2(var(--dy), var(--dx)) - 90deg); else: 360deg);
+        transition:
+            --lag-px 0s 0.2s,
+            --lag-py 0s 0.2s;
+
         display: if(style(--won: 1): none; else: grid);
         grid-template-columns: repeat(var(--size), 50px);
         grid-template-rows: repeat(var(--size), 50px);
@@ -166,9 +201,23 @@
             grid-row: var(--py);
             position: absolute;
             inset: 0;
-            background-color: purple;
-            border-radius: 50%;
+            --hold: var(--face);
+            transition: --hold 0s if(style(--moving: 1): 0s; else: 999999s);
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image: url(../assets/player.png);
+                image-rendering: pixelated;
+                transform: matrix(
+                    cos(var(--hold)), sin(var(--hold)),
+                    calc(-1 * sin(var(--hold))), cos(var(--hold)),
+                    0, 0
+                );
+                transition: transform 0.15s ease-out;
+            }
         }
+        
     }
 
     .controllers {
@@ -249,7 +298,6 @@
         &::scroll-button(right) { content: "→" / "Right"; grid-area: right; }
     }
 }
-
 @keyframes confetti-fall {
     0%   { transform: translateY(0) rotate(0deg) scaleX(1); opacity: 1; }
     25%  { transform: translateY(10vh) rotate(90deg) scaleX(0); }
