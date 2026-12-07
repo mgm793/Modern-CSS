@@ -18,23 +18,113 @@
     to   { --py: 20; }
 }
 
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 .game {
+    timeline-scope: --sx, --sy;
     --size: 20;
     --step: 3rem;
+    --goal-y: 19;
+    --goal-x: 19;
+    width: 100dvw;
+    height: 100dvh;
     display: grid;
     gap: 1rem;
-    justify-content: start;
+    place-items: center;
+    animation: move-x linear both, move-y linear both;
+    animation-timeline: --sx, --sy;
+    --won: if(style((--px: var(--goal-x)) and (--py: var(--goal-y))): 1; else: 0);
+    background-color: black;
 
-    timeline-scope: --sx, --sy;
+    .win {
+        position: relative;
+        display: if(style(--won: 1): grid; else: none);
+        width: 100dvw;
+        height: 100dvh;
+        place-items: center;
+        place-content: center;
+        color: white;
+        font-family: Impact, "Arial Black", "Helvetica Neue", sans-serif;
+
+        .title{
+            font-size: 100px;
+            text-transform: uppercase;
+        }
+        .confetti-field {
+            max-width: 100dvw;
+            position: absolute;
+            inset: 0 3%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .piece {
+            position: relative;
+            top: -18px;
+            flex: 0 0 auto;
+            border-radius: 2px;
+            animation: confetti-fall 1.8s linear infinite;
+        }   
+
+        /* color, every 8 */
+        .piece:nth-child(8n+1) { background: #ff6b6b; }
+        .piece:nth-child(8n+2) { background: #38bdf8; }
+        .piece:nth-child(8n+3) { background: #ffd444; }
+        .piece:nth-child(8n+4) { background: #b8ff57; }
+        .piece:nth-child(8n+5) { background: #f472b6; }
+        .piece:nth-child(8n+6) { background: #57d9a3; }
+        .piece:nth-child(8n+7) { background: #c084fc; }
+        .piece:nth-child(8n)   { background: #ff9040; }
+
+        /* shape, every 5 */
+        .piece:nth-child(5n+1) { width: 8px;  height: 12px; }
+        .piece:nth-child(5n+2) { width: 12px; height: 8px;  border-radius: 50%; }
+        .piece:nth-child(5n+3) { width: 6px;  height: 14px; }
+        .piece:nth-child(5n+4) { width: 14px; height: 6px; }
+        .piece:nth-child(5n)   { width: 9px;  height: 9px;  border-radius: 50%; }
+
+        /* fall time, every 7 */
+        .piece:nth-child(7n+1) { animation-duration: 1.86s; }
+        .piece:nth-child(7n+2) { animation-duration: 1.5s; }
+        .piece:nth-child(7n+3) { animation-duration: 2.1s; }
+        .piece:nth-child(7n+4) { animation-duration: 1.62s; }
+        .piece:nth-child(7n+5) { animation-duration: 2.22s; }
+        .piece:nth-child(7n+6) { animation-duration: 1.74s; }
+        .piece:nth-child(7n)   { animation-duration: 1.98s; }
+
+        /* start offset, every 11. All negative, which starts a piece part
+        way through its own fall instead of making it wait, so the first
+        frame is already full. */
+        .piece:nth-child(11n+1)  { animation-delay: -0.9s; }
+        .piece:nth-child(11n+2)  { animation-delay: -1.7s; }
+        .piece:nth-child(11n+3)  { animation-delay: -0.3s; }
+        .piece:nth-child(11n+4)  { animation-delay: -2.05s; }
+        .piece:nth-child(11n+5)  { animation-delay: -1.2s; }
+        .piece:nth-child(11n+6)  { animation-delay: -0.55s; }
+        .piece:nth-child(11n+7)  { animation-delay: -1.95s; }
+        .piece:nth-child(11n+8)  { animation-delay: -0.75s; }
+        .piece:nth-child(11n+9)  { animation-delay: -1.45s; }
+        .piece:nth-child(11n+10) { animation-delay: -0.15s; }
+        .piece:nth-child(11n)    { animation-delay: -2.3s; }
+
+        /* a nudge off the even spacing, every 3 */
+        .piece:nth-child(3n+2) { margin-left: 1.4%; }
+        .piece:nth-child(3n)   { margin-right: 1.8%; }
+
+    }
 
     .game-board {
         position: relative;
-        display: grid;
+        display: if(style(--won: 1): none; else: grid);
         grid-template-columns: repeat(var(--size), 50px);
         grid-template-rows: repeat(var(--size), 50px);
-        animation: move-x linear both, move-y linear both;
-        animation-timeline: --sx, --sy;
-
+        
         .grass {
             background-image: url(../assets/grass.png);
         }
@@ -42,6 +132,12 @@
             background-image: url(../assets/rock.png);
         }
         .coin {
+            width: 50px;
+            height: 50px;
+            position: absolute;
+            inset: 0;
+            grid-column: var(--goal-x);
+            grid-row: var(--goal-y);
             background-image: url(../assets/coin.png);
         }
 
@@ -78,12 +174,14 @@
     .controllers {
         display: grid;
         grid-template-areas:
-            ".    up   ."
-            "left pad  right"
-            ".    down .";
+        ".    up   ."
+        "left pad  right"
+        ".    down .";
         grid-template-columns: repeat(3, var(--step));
         grid-template-rows: repeat(3, var(--step));
         gap: 0.25rem;
+        opacity: if(style(--won: 0): 1; else: 0);
+        color: white;
     }
 
     .pad {
@@ -150,4 +248,12 @@
         &::scroll-button(left)  { content: "←" / "Left";  grid-area: left; }
         &::scroll-button(right) { content: "→" / "Right"; grid-area: right; }
     }
+}
+
+@keyframes confetti-fall {
+    0%   { transform: translateY(0) rotate(0deg) scaleX(1); opacity: 1; }
+    25%  { transform: translateY(10vh) rotate(90deg) scaleX(0); }
+    50%  { transform: translateY(20vh) rotate(180deg) scaleX(-1); }
+    75%  { transform: translateY(35vh) rotate(270deg) scaleX(0); opacity: 1; }
+    100% { transform: translateY(50vh) rotate(360deg) scaleX(1); opacity: 0; }
 }
