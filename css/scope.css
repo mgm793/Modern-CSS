@@ -1,10 +1,10 @@
-.scope{
-    display: grid;
-    gap: 20px;
-}
+/* =====================================
+   @scope  — styles that stay in their box
+   ===================================== */
 
+/* 1. Only images INSIDE .profile get round */
 @scope (.profile){
-    :scope{
+    :scope{                  /* = .profile itself */
         display: flex;
         align-items: center;
         gap: 10px;
@@ -13,39 +13,23 @@
     }
     img{
         border-radius: 50%;
-        border: 3px solid var(--color-text);
-    }
-    .name{
-        font-weight: bold;
+        border: 3px solid;
     }
 }
 
+/* 2. "Donut" scope: from .post ... stop at .content */
 @scope (.post) to (.content){
     :scope{
         padding: 10px;
         border: 2px solid;
     }
     p{
-        color: rebeccapurple;
+        color: tomato;
         font-weight: bold;
     }
 }
 
-@scope (.theme-light){
-    :scope{
-        background: white;
-        padding: 10px;
-    }
-    p{
-        color: black;
-    }
-}
-@scope (.theme-dark){
-    :scope{
-        background: black;
-        padding: 10px;
-    }
-    p{
-        color: white;
-    }
-}
+/* 3. Inline @scope  -> see the <style> in index.html */
+
+/* layout (ignore) */
+.scope{ display: grid; }

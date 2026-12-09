@@ -1,50 +1,33 @@
+/* =====================================
+   ANCHOR POSITIONING
+   ===================================== */
+
+/* 1. The checked item becomes the anchor */
+.anchor .item:has(input:checked){
+    anchor-name: --selected;
+}
+
+/* 2. The arrow positions itself relative to that anchor */
+.anchor .list::before{
+    content: "->";
+    white-space: nowrap;
+    position: absolute;
+    position-anchor: --selected;
+    top: anchor(center);      /* anchor's vertical middle */
+    right: anchor(left);      /* glued to anchor's left edge */
+    translate: 0 -50%;
+    margin-right: 20px;
+
+    /* 3. Anchor moves -> arrow slides */
+    transition: top 0.5s ease;
+}
+
+/* layout (ignore) */
 .anchor{
     display: grid;
-
-    .list{
-        position: relative;
-        display: grid;
-        gap: 10px;
-        list-style: none;
-        &::before{
-            content: "->";
-            white-space: nowrap;
-            position: absolute;
-            position-anchor: --hovered-item;
-            top: anchor(center);
-            right: anchor(left);
-            translate: 0 -50%;
-            margin-right: 20px;
-            transition: top 1s ease;
-        }
-        .item{
-            display: flex;
-            align-items: center;
-            cursor: pointer;
-            border: 5px solid;
-            border-image:
-                var(--rainbow)
-                5;
-            &:hover{
-                background: var(--rainbow);
-                color: var(--dark-color);
-            }
-            &:has(input:checked){
-                anchor-name: --hovered-item;
-            }
-            &:has(input:focus-visible){
-                outline: 2px solid;
-            }
-            label{
-                cursor: pointer;
-                flex: 1;
-                padding: 11px 20px;
-            }
-        }
-    }
-    input{
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-    }
+    .list{ position: relative; display: grid; gap: 10px; list-style: none; }
+    .item{ border: 3px solid; cursor: pointer; }
+    .item:hover{ background: var(--rainbow); color: var(--dark-color); }
+    label{ display: block; padding: 10px 20px; cursor: pointer; }
+    input{ position: absolute; opacity: 0; }
 }

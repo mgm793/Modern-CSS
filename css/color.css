@@ -1,74 +1,36 @@
+/* =====================================
+   MODERN COLOR
+   ===================================== */
+
 .color{
-    display: grid;
-    gap: 20px;
+    /* 1. oklch(lightness chroma hue)  — human-friendly */
     --brand: oklch(0.65 0.2 250);
-    color-scheme: light;
-
-    &:has(.theme input:checked){
-        color-scheme: dark;
-    }
-
-    .ramp,
-    .tints,
-    .mix{
-        display: flex;
-        gap: 4px;
-
-        span{
-            width: 60px;
-            height: 60px;
-            border-radius: 8px;
-        }
-    }
 
     .ramp span{
+        /* same hue, lightness goes up per box */
         background: oklch(calc(sibling-index() * 0.12) 0.15 250);
     }
 
-    .tints span{
-        background: color-mix(in oklch, var(--brand) calc(100% - sibling-index() * 15%), white);
-        border: 2px solid color-mix(in oklch, var(--brand), transparent 50%);
-    }
+    /* 2. color-mix(): mix colors in the browser */
+    .srgb  { background: color-mix(in srgb,  blue, yellow); }  /* muddy */
+    .oklch { background: color-mix(in oklch, blue, yellow); }  /* vivid */
 
-    .mix{
-        .srgb{
-            background: color-mix(in srgb, blue, yellow);
-        }
-        .oklch{
-            background: color-mix(in oklch, blue, yellow);
-        }
-        .oklch-longer{
-            background: color-mix(in oklch longer hue, blue, yellow);
-        }
+    /* 3. light-dark(): one line, two themes */
+    color-scheme: light;
+    &:has(.theme input:checked){
+        color-scheme: dark;
     }
-
-    .theme{
-        cursor: pointer;
-    }
-
     .panel{
-        display: grid;
-        gap: 10px;
-        padding: 20px;
-        border-radius: 12px;
         background: light-dark(oklch(0.97 0.01 250), oklch(0.25 0.03 250));
-        color: light-dark(oklch(0.2 0 0), oklch(0.95 0 0));
-        border: 2px solid color-mix(in oklch, var(--brand) 40%, transparent);
-
-        button{
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            background: var(--brand);
-            color: light-dark(white, oklch(0.15 0 0));
-
-            &:hover{
-                background: color-mix(in oklch, var(--brand), light-dark(black, white) 20%);
-            }
-            &:active{
-                background: oklch(from var(--brand) l c calc(h + 60));
-            }
-        }
+        color:      light-dark(black, white);
     }
+}
+
+/* layout (ignore) */
+.color{
+    display: grid;
+    .ramp, .mix{ display: flex; gap: 4px; }
+    .ramp span, .mix span{ width: 50px; height: 50px; border-radius: 8px; }
+    .theme{ cursor: pointer; }
+    .panel{ padding: 20px; border-radius: 12px; border: 2px solid var(--brand); }
 }

@@ -1,9 +1,15 @@
-.progress{
-    display: grid;
-    .title{
-        --p: progress(100vw, 320px, 1200px);
-        font-size: calc(1.2rem + 1.5rem * var(--p));
-        padding-block: calc(1rem + 4rem * var(--p));
-        padding-inline: 5rem;
-    }
+/* =====================================
+   progress()  — fluid values, no media queries
+   ===================================== */
+
+.progress .title{
+    /* 1. 0 at 320px wide ... 1 at 1200px wide */
+    --p: progress(100vw, 320px, 1200px);
+
+    /* 2. Use that 0 → 1 number for anything */
+    font-size: calc(1rem + 1.5rem * var(--p));
+    padding-inline: calc(1rem + 6rem * var(--p));
 }
+
+/* layout (ignore) */
+.progress{ display: grid; }

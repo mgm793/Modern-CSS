@@ -1,67 +1,38 @@
+/* =====================================
+   CONTAINER QUERIES
+   ===================================== */
+
+/* 1. Make the box a container */
+.container .stage{
+    container: card / inline-size;
+}
+
+/* ...then react to the BOX width, not the screen */
+@container card (width >= 400px){
+    .card{
+        grid-template-columns: 30cqi 1fr;
+    }
+}
+
+/* 2. cqi = 1% of the container width */
+.container .card .title{
+    font-size: clamp(1rem, 6cqi, 2.5rem);
+}
+
+/* 3. Style queries: react to a variable */
+.container .featured{ --featured: true; }
+
+@container style(--featured: true){
+    .card{ border-image: var(--rainbow) 1; }
+}
+
+/* layout (ignore) */
 .container{
     display: grid;
-    gap: 20px;
-
     .stage{
-        container: card / inline-size;
-        width: 300px;
-        min-width: 200px;
-        max-width: 90dvw;
-        resize: horizontal;
-        overflow: hidden;
-        padding: 10px;
-        border: 2px dashed;
-
-        &.featured{
-            --featured: true;
-        }
+        width: 300px; min-width: 200px; max-width: 90dvw;
+        resize: horizontal; overflow: hidden; padding: 10px; border: 2px dashed;
     }
-
-    .card{
-        display: grid;
-        gap: 10px;
-        padding: 10px;
-        border: 2px solid;
-
-        img{
-            width: 100%;
-            height: auto;
-            aspect-ratio: 1;
-            object-fit: cover;
-        }
-
-        .title{
-            font-size: clamp(1rem, 6cqi, 2.5rem);
-        }
-
-        .badge{
-            display: none;
-            width: fit-content;
-            padding: 2px 8px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            border: 1px solid;
-        }
-    }
-
-    @container card (width >= 400px){
-        .card{
-            grid-template-columns: 30cqi 1fr;
-            align-items: center;
-        }
-    }
-
-    @container card (width >= 600px){
-        .card{
-            .badge{
-                display: block;
-            }
-        }
-    }
-
-    @container style(--featured: true){
-        .card{
-            border-image: var(--rainbow) 1;
-        }
-    }
+    .card{ display: grid; gap: 10px; align-items: center; padding: 10px; border: 2px solid; }
+    img{ width: 100%; max-height: 150px; object-fit: contain; }
 }

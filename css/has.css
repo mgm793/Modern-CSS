@@ -1,14 +1,21 @@
+/* =====================================
+   :has()  — the "parent selector"
+   ===================================== */
+
+/* 1. Style the WHOLE SLIDE when a checkbox inside it is checked */
+.has:has(#cacatua:checked){
+    background: rebeccapurple;
+}
+
+/* 2. Style an element based on its sibling */
+label:has(+ #cacatua:checked) .cacatua{
+    filter: hue-rotate(70deg);
+}
+
+/* layout (ignore) */
 .has{
     display: grid;
-    .cacatua{
-        width: 200px;
-        cursor: pointer;
-        label:has(+ #cacatua:checked) & {
-            filter: hue-rotate(70deg);
-        }
-    }
-
-    #cacatua{
-        display: none;
-    }
+    transition: background 0.4s;
+    .cacatua{ width: 200px; cursor: pointer; }
+    #cacatua{ display: none; }
 }
