@@ -1,0 +1,15 @@
+.start{
+
+    display: grid;
+    gap: 20px;
+    font-family: Impact, "Arial Black", "Helvetica Neue", sans-serif;
+    h2{
+        font-size: 3vw;
+    }
+    h1{
+        font-size: 5vw;
+    }
+    p{
+        font-size: 2vw;
+    }
+}

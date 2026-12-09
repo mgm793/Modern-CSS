@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Modern CSS</title>
+    <link rel="stylesheet" href="css/start.css" />
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/progress.css" />
@@ -19,6 +20,11 @@
   </head>
   <body>
     <main class="deck">
+      <section class="start">
+        <h2>Fagsdag Digital 2026</h2>
+        <h1 class="title">Modern CSS Features</h1>
+        <p class="me">by Marc Garcia (Team Miljødata - Entur)</p>
+      </section>
       <section class="variables">
         <h2>Custom properties</h2>
         <h1 class="title">Welcome to Modern CSS</h1>
@@ -47,7 +53,12 @@
       <section class="has">
         <h2>:has()</h2>
         <label for="cacatua">
-          <img src="assets/cacatua.png" alt="cacatua" class="cacatua" width="200" />
+          <img
+            src="assets/cacatua.png"
+            alt="cacatua"
+            class="cacatua"
+            width="200"
+          />
         </label>
         <input type="checkbox" name="cacatua" id="cacatua" />
         <p class="hint">click the bird</p>
@@ -57,10 +68,18 @@
         <h2>Anchor positioning</h2>
         <form>
           <ul class="list">
-            <li class="item"><label><input type="radio" name="menu" checked /> One</label></li>
-            <li class="item"><label><input type="radio" name="menu" /> Two</label></li>
-            <li class="item"><label><input type="radio" name="menu" /> Three</label></li>
-            <li class="item"><label><input type="radio" name="menu" /> Four</label></li>
+            <li class="item">
+              <label><input type="radio" name="menu" checked /> One</label>
+            </li>
+            <li class="item">
+              <label><input type="radio" name="menu" /> Two</label>
+            </li>
+            <li class="item">
+              <label><input type="radio" name="menu" /> Three</label>
+            </li>
+            <li class="item">
+              <label><input type="radio" name="menu" /> Four</label>
+            </li>
           </ul>
         </form>
         <p class="hint">click an item</p>
@@ -82,8 +101,13 @@
         <div class="widget">
           <style>
             @scope {
-              :scope { border: 2px dashed tomato; padding: 10px; }
-              p { color: tomato; }
+              :scope {
+                border: 2px dashed tomato;
+                padding: 10px;
+              }
+              p {
+                color: tomato;
+              }
             }
           </style>
           <p>Styled by inline @scope</p>
@@ -94,8 +118,8 @@
       <section class="color">
         <h2>Modern color</h2>
         <div class="ramp">
-          <span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span> <span></span
+          ><span></span><span></span>
         </div>
         <div class="mix">
           <span class="srgb" title="srgb"></span>
@@ -110,8 +134,12 @@
         <h2>field-sizing</h2>
         <form>
           <label>Grows<input type="text" placeholder="type here" /></label>
-          <label>Fixed<input type="text" class="fixed" placeholder="does not grow" /></label>
-          <label>Message<textarea placeholder="type multiple lines"></textarea></label>
+          <label
+            >Fixed<input type="text" class="fixed" placeholder="does not grow"
+          /></label>
+          <label
+            >Message<textarea placeholder="type multiple lines"></textarea>
+          </label>
         </form>
         <p class="hint">type in the fields</p>
       </section>
